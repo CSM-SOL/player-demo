@@ -879,7 +879,8 @@ const API='https://script.google.com/macros/s/AKfycbzdyLH-LUNzdtx9aAzGL_-sjegX52
 const gs=!!window.google?.script?.run,live=gs||!!API;let fails=0;
 const send=(m,again)=>new Promise((ok,no)=>{if(!live)return ok({ok:true});setTimeout(()=>no(Error('timeout')),15000);if(!gs)return fetch(API,{method:'POST',body:JSON.stringify({mail:m,again})}).then(r=>r.json()).then(ok,no);google.script.run.withSuccessHandler(ok).withFailureHandler(no).recordOpen(m,again)});
 let old='';try{old=live&&localStorage.getItem(KEY)||''}catch{}
-g.oncancel=e=>e.preventDefault();
+// Esc를 거듭 누르면 브라우저가 창을 강제로 닫으므로, 메일을 넣기 전에 닫히면 다시 연다
+let pass=false;g.oncancel=e=>e.preventDefault();g.addEventListener('keydown',e=>{if(e.key=='Escape')e.preventDefault()});g.addEventListener('close',()=>{if(!pass)g.showModal()});
 if(old)send(old,true).catch(()=>{});else{
 if(!live)g.firstElementChild.insertAdjacentHTML('beforeend','<p id="gpre">미리보기라서 적은 메일은 저장되지 않습니다.</p>');
 g.showModal()}
@@ -896,6 +897,6 @@ if(x.bad)return bad();
 // 기록이 두 번 연속 실패하면 고객이 막히지 않도록 그냥 연다.
 if(!x.ok&&++fails<2){err.textContent='연결이 고르지 않습니다. 한 번 더 눌러 주세요.';return}
 if(x.ok&&live)try{localStorage.setItem(KEY,m)}catch{}
-g.close()};
+pass=true;g.close()};
 }
 </script></body></html>
