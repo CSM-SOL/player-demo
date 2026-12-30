@@ -169,7 +169,7 @@ svg.ic{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;strok
 /* 메일 입력 */
 #gate{width:min(440px,calc(100vw - 32px));border:0;border-radius:18px;padding:28px 24px;background:var(--bg);color:var(--ink)}#gate::backdrop{background:#1b1715a6;backdrop-filter:blur(7px)}
 #gate h2{font-size:20px;line-height:1.25;margin:0 0 6px}#gate p{margin:0 0 18px;color:var(--sub)}#gate label{font-weight:600}
-#mail{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400}
+#co{margin-bottom:12px}#mail,#co{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400}
 #gate .ag{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:12px}#agree{width:20px;height:20px;flex:none;accent-color:var(--or)}
 #gate dl{margin:0;padding:12px 14px;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:12px}#gate dt{font-weight:600}#gate dd{margin:0;color:var(--sub)}
 #gerr{min-height:24px;margin:10px 0 6px;color:var(--ortxt);font-weight:600;font-size:14px}
@@ -338,7 +338,7 @@ main{padding:12px 16px 84px}h1{font-size:18px;margin:0}header p:not(.tmp){displa
 #mb{display:flex;gap:8px;position:sticky;top:0;z-index:5;background:var(--bg);margin:0 -16px;padding:8px 16px}#mb>*{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:600}#ms{flex:1;padding:0 12px;font-size:16px}#mr{padding:0 14px}
 #nav,.r0{display:none}.grid{margin-top:0;gap:18px}.stage{margin:0 -16px;gap:14px;border-radius:0;padding:8px 0}#ph{border-radius:26px;box-shadow:0 6px 18px #0003}#tp{order:2;padding:0 16px;margin:0}.info h2{font-size:18px}.info>p{font-size:14px}
 .info .ctl:not(.aa){display:none}.info #sum2{display:block;margin:0 0 12px}#sum2 span{display:block;color:var(--sub);font-size:12px}#tp:empty{display:none}#bb{display:flex;align-items:center;gap:6px;position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:8px 12px 8px 16px}#bt{flex:1;font-size:14px;line-height:1.35}#bb button{flex:none;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:none;font-weight:600;font-size:14px}#bb #bn{background:var(--or);border-color:var(--or);color:#1b0a00}#bb button:disabled{opacity:.4}
-label input,#mail{font-size:16px}
+label input,#mail,#co{font-size:16px}
 .os{display:none}#ph .top{top:14px}#ph .tr{top:69px}#ph.wide .tr,#ph.hand .tr{top:63px}#ph .web .u:first-child{margin-top:14px}#ph .srh{padding-top:16px}
 #gate{max-height:calc(100dvh - 24px);padding:22px 18px}#gate h2{font-size:18px}}
 @media(max-width:680px){#ph .vt{padding-top:14px}#ph .srh.e{padding-top:8px}
@@ -805,7 +805,7 @@ const seg=(k,l,m)=>'<div class="seg" role="group" aria-label="'+l+'">'+m.map(([v
 const VS=VR[S.f]?seg(VR[S.f][0],VR[S.f][1],Object.entries(VR[S.f][2]).map(([k,v])=>[k,v[0]])):'',LB=sm()||adm()?'':'<div class="lgb tpl"></div>';$('mb').querySelector('.mg').innerHTML=mgBtn();$('tp').innerHTML=(mgBtn()?'<div class="mg" role="group" aria-label="세부 기능">'+mgBtn()+'</div>':'')+(sm()?'':VS)+(adm()?'<div class="r0"><div class="pct">운영자가 쓰는 어드민과 라이브콘솔 화면입니다.</div><button id="rst">처음 화면</button></div>':solo()?'<div class="r0">'+(rm()?'<div class="pct">쇼룸 미리보기</div>':dvs())+LB+'<button id="rst">처음 화면</button></div>':'<div class="r0">'+dvs(1)+LB+'<button id="rst">처음 화면</button></div>'+(preF()?'<div class="pct">'+(S.i==cur().s.length-1?'방송이 시작된 화면입니다.':'방송 전 예고 화면입니다.')+'</div>':cfg()?'<label class="cvs"><b>보는 화면</b><select id="cv">'+cur().s.map((x,i)=>'<option value="'+i+'"'+(i==S.i?' selected':'')+'>'+(typeof x[0]=='string'?x[0]:x[0]())+'</option>').join('')+'</select></label>':pc()?'<div class="pct">방송 소개, 플레이어, 상품 목록이 나란히 보입니다.</div>':seg('t','플레이어 템플릿',Object.entries(T).map(([k,v])=>[k,v[0]]))));
 if(sm()&&!adm())$('tp').insertAdjacentHTML('beforeend','<div class="lgb tpl"></div>');$('opt').hidden=!(S.f=='layout'&&!pc()||['alarm','member','reply','emph','banner','load','end','insert','cert','event'].includes(S.f)||VR[S.f]&&sm()||rm()||cfg());if(VR[S.f]&&!sm())$('opt').innerHTML='';else if(!S.kp)$('opt').innerHTML=rm()?rset():cfg()?cset():S.f=='member'?seg('mb','시청자 구분',Object.entries(MB).map(([k,v])=>[k,v[0]]))+'<div class="pan">닉네임 설정'+seg('nks','닉네임 설정 여부',[['y','설정'],['n','미설정']])+'</div><div class="nfc"><p>'+(S.nks=='y'?(S.mb=='nick'?'채팅 전에 시청자가 닉네임을 직접 정합니다.':'채팅 전에 닉네임 설정 창이 뜹니다. 바꾸지 않고 참여할 수도 있습니다.'):(S.mb=='nick'?'닉네임을 받지 않습니다. 채팅에 보이는 이름은 예시입니다.':'설정 창 없이 쇼핑몰 회원 닉네임으로 바로 채팅합니다.'))+'</p></div>'+(S.mb=='nick'?'<div class="nfc"><p><b>시청자에게 받을 정보</b> '+Object.values(S.nk).filter(Boolean).length+'/'+Object.keys(NK).length+'개 선택. 눌러서 넣고 빼면 입력 화면이 바로 바뀝니다.</p><div>'+Object.entries(NK).map(([k,v])=>'<button data-nk="'+k+'" aria-pressed="'+S.nk[k]+'">'+v[0]+'</button>').join('')+'</div></div>':''):VR[S.f]?VS:S.f=='cert'||S.f=='event'?'<div class="evj"><b>채팅 참여 방법에 따라 이벤트 참여 순서가 달라집니다</b><dl><dt>회원</dt><dd>로그인한 상태면 바로 참여</dd><dt>비회원 바로 참여</dt><dd>전화번호나 이메일을 입력한 뒤 참여. 둘 중 하나는 꼭 받아야 합니다.</dd><dt>비회원 로그인 안내</dt><dd>참여하기를 누르면 로그인으로 안내, 로그인한 뒤 참여</dd></dl></div>':S.f=='insert'?seg('it','인서트 종류와 모양',Object.entries(IT).map(([k,v])=>[k,v[0]]))+'<div style="margin-top:10px">'+IT[S.it][3]+'</div>':S.f=='reply'?seg('rp','답글 공개 범위',Object.entries(RP).map(([k,v])=>[k,v[0]])):S.f=='emph'?seg('nw','소개 중 지정',[['now','상품 NOW'],['off','지정 안 함']]):S.f=='banner'?seg('bt','배너 종류',[['txt','텍스트'],['img','이미지'],['mix','이미지+텍스트']])+'<div class="pan">누르면'+seg('bl','배너를 누르면 연결할 곳',[['web','페이지로 이동'],['tel','전화하기']])+'</div>':S.f=='load'||S.f=='end'?seg('li','화면 이미지',[['std','기본 이미지'],['mine','우리 이미지 등록']]):S.f=='alarm'?seg('al','알림 보내는 방법',Object.entries(AL).map(([k,v])=>[k,v[0]])):'<div>'+T[S.t][0]+': '+T[S.t][1]+'</div><div class="pan">상품패널'+seg('ps','상품패널 스타일',[['std','기본형'],...(tt()=='wide'?[['tag','뱃지형']]:[]),['now','강조형']])+'</div>';
 for(const e of document.querySelectorAll('.lgf .lgb,.tpl'))e.innerHTML=lgBtn();pipAt();film();
-if(rm()||cfg()){$('opt').scrollTop=oh;if(ot)$('opt').querySelector('.rtb').scrollLeft=ot}fit()};
+if(rm()||cfg()){$('opt').scrollTop=oh;if(ot)$('opt').querySelector('.rtb').scrollLeft=ot}fit();window.trk?.()};
 setInterval(()=>{if(!S.rwT)return;const n=5-Math.floor((Date.now()-S.rwT)/1000),e=$('ph').querySelector('[data-cd]');if(n>0){if(e)e.textContent='0:0'+n;return}S.rwT=0;if(S.f=='reward'){if(S.i==1)step(2)}else if(S.rw=='run'){S.rw='ok';if(!$('ph').querySelector('input:focus'))phone()}},200);
 const go=v=>{S.pv='';if(v=='quiz'||v=='vote')S.pick='';if(v=='voteres'&&!/^[0-3]$/.test(S.pick))S.pick='0';if(v.startsWith('web-'))S.done[v.slice(4)]=true;{const a={answer:'quiz',lotgo:'lot',voteres:'vote'}[v];if(a)S.done['a_'+a]=true}S.v=v;draw();save()};
 const nOf=x=>x.id=='all'?'기능 '+(IDS.length+MORE.length)+'개':x.id=='layout'?Object.keys(T).length+'종':x.id=='event'?Object.keys(EV).length+'종':x.id=='member'?Object.keys(MB).length+'종':x.id=='alarm'?Object.keys(AL).length+'종':x.id=='reply'?Object.keys(RP).length+'종':VR[x.id]?Object.keys(VR[x.id][2]).length+'종':x.id=='insert'?Object.keys(IT).length+'종':x.id=='config'?'설정 '+CFN+'개':x.id=='showroom'?'콘텐츠 '+Object.keys(SEC).length+'개':x.why?'기능 '+Object.keys(x.why).length+'개':x.s.length+'단계',item=id=>[ALL,...F,...REC].find(x=>x.id==id);
@@ -859,44 +859,61 @@ const h=location.hash.slice(1);if(has(h))setF(h);
 if(d?.f=='all'){S.f='all';S.rec=REC.some(x=>x.id==d.rec)?d.rec:'';for(const k of IDS)S.on[k]=d.on?.[k]!==false;for(const k of[...IDS,...Object.keys(EV)])S.done[k]=d.done?.[k]===true;S.v=Object.hasOwn(V,d.v)?d.v:'home';S.pick=/^[OX0-3]$/.test(d.pick)?d.pick:''}
 else if(d&&F.some(f=>f.id==d.f)){S.f=d.f;S.rec='';if(Object.hasOwn(EV,d.ev))S.ev=d.ev;S.i=Math.min(d.i|0,cur().s.length-1);S.pick=/^[OX0-3]$/.test(d.pick)?d.pick:''}
 for(const k of['brand','title','prod'])$(k).value=S[k];draw()};
+// 이용 기록용: 지금 보고 있는 기능 [구분, 이름, 본 단계, 전체 단계]. 전체 보기에서 연 쿠폰, 상품 등은 그 기능으로 센다
+const TV={coupon:'coupon',products:'products',events:'event',cert:'cert',certok:'cert',msg:'event',quiz:'event',answer:'event',win:'event',lot:'event',lotgo:'event',lotres:'event',vote:'event',voteok:'event',voteres:'event','web-banner':'banner','web-slot':'slot','web-reward':'reward'},TP={notice:'notice',info:'intro',reply:'reply',pip:'pip',chat:'chat',set:'chat',products:'products'};
+window.pageKey=()=>{const sub=all()&&(TP[S.pv]||TV[S.v]),id=sub||S.rec||S.f,ev=id=='event'&&(all()?({answer:'quiz',lotgo:'lot',lotres:'lot',voteok:'vote',voteres:'vote'})[S.v]||(EV[S.v]?S.v:''):S.ev),n=all()?0:cur().s.length;return{g:GR.find(g=>g[1].includes(id))?.[0]||'전체',n:item(id).n+(ev?' - '+EV[ev][0]:''),s:n>1?S.i+1:0,t:n>1?n:0,sub:!!sub}};
 start();
 if(window.claude?.hot?.ready)window.claude.hot.ready(d=>d&&start(d));
 }
 </script>
 <dialog id="gate" aria-labelledby="gh"><form novalidate>
-<h2 id="gh">소스라이브 기능 체험</h2><p>메일 주소를 적으면 바로 열립니다.</p>
+<h2 id="gh">소스라이브 기능 체험</h2><p>고객사명과 메일 주소를 적으면 바로 열립니다.</p>
+<label for="co">고객사명</label><input id="co" class="gi" type="text" autocomplete="organization" placeholder="예: 소스마켓" maxlength="40" aria-describedby="gerr">
 <label for="mail">메일 주소</label><input id="mail" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" maxlength="254" aria-describedby="gerr">
 <label class="ag"><input id="agree" type="checkbox">개인정보 수집과 이용에 동의합니다 (필수)</label>
-<dl><dt>항목</dt><dd>메일 주소, 연 시각</dd><dt>목적</dt><dd>체험 화면 열람 확인, 서비스 도입 상담 연락</dd><dt>보관</dt><dd>수집일부터 1년 후 삭제</dd><dt>거부</dt><dd>동의하지 않을 수 있으며, 이 경우 체험 화면을 열 수 없습니다.</dd></dl>
+<dl><dt>항목</dt><dd>고객사명, 메일 주소, 연 시각, 이용한 기능과 클릭 수</dd><dt>목적</dt><dd>체험 화면 열람과 관심 기능 확인, 서비스 도입 상담 연락</dd><dt>보관</dt><dd>수집일부터 1년 후 삭제</dd><dt>거부</dt><dd>동의하지 않을 수 있으며, 이 경우 체험 화면을 열 수 없습니다.</dd></dl>
 <div id="gerr" role="alert"></div><button id="enter" type="button">체험 시작하기</button>
 </form></dialog>
 <script>
 {
 // 메일 입력: 웹앱에서는 시트에 기록하고, 웹앱이 아닌 미리보기에서는 저장하지 않는다.
-const g=document.getElementById('gate'),mail=document.getElementById('mail'),agree=document.getElementById('agree'),err=document.getElementById('gerr'),btn=document.getElementById('enter'),KEY='playerDemoMail';
+const g=document.getElementById('gate'),mail=document.getElementById('mail'),co=document.getElementById('co'),agree=document.getElementById('agree'),err=document.getElementById('gerr'),btn=document.getElementById('enter'),KEY='playerDemoWho';
 // GitHub 등 다른 곳에 올릴 때: 기록용 Apps Script 웹앱 주소(.../exec)를 넣는다. 비어 있으면 저장하지 않는다.
 const API='https://script.google.com/macros/s/AKfycbzdyLH-LUNzdtx9aAzGL_-sjegX52VEAmtEQiIrSl5otdS4PBVKZkxatXNKO-v9gkyd/exec';
 const gs=!!window.google?.script?.run,live=gs||!!API;let fails=0;
-const send=(m,again)=>new Promise((ok,no)=>{if(!live)return ok({ok:true});setTimeout(()=>no(Error('timeout')),15000);if(!gs)return fetch(API,{method:'POST',body:JSON.stringify({mail:m,again})}).then(r=>r.json()).then(ok,no);google.script.run.withSuccessHandler(ok).withFailureHandler(no).recordOpen(m,again)});
-let old='';try{old=live&&localStorage.getItem(KEY)||''}catch{}
+const post=b=>fetch(API,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json());
+const send=(m,again,c)=>new Promise((ok,no)=>{if(!live)return ok({ok:true});setTimeout(()=>no(Error('timeout')),15000);if(!gs)return post({mail:m,again,co:c}).then(ok,no);google.script.run.withSuccessHandler(ok).withFailureHandler(no).recordOpen(m,again,c)});
+// 기능별 이용 기록: 새 문구에 동의한 사람만, 20초마다 그리고 화면을 벗어날 때 모아서 보낸다
+let who=null,last='',buf={};
+const slot=k=>buf[k.g+'|'+k.n]??={g:k.g,n:k.n,o:0,c:0,s:0,t:0};
+window.trk=()=>{if(!who)return;const k=pageKey(),b=slot(k),id=k.g+k.n;if(id!=last&&!(k.g=='전체'&&trk.sub&&!k.sub))b.o++;last=id;trk.sub=k.sub;b.s=Math.max(b.s,k.s);b.t=k.t};
+addEventListener('click',e=>{if(!who||!e.isTrusted||!e.target.closest?.('button,a,input,select,summary,label')||e.target.closest('nav,.mg,#gate'))return;slot(pageKey()).c++},true);
+const take=()=>{const u=Object.values(buf).filter(b=>b.o||b.c).map(b=>[b.g,b.n,b.o,b.c,b.s,b.t]);buf={};return u.length?{mail:who.m,co:who.c,use:u}:null};
+const back=d=>{for(const[g,n,o,c,s,t]of d.use){const b=slot({g,n});b.o+=o;b.c+=c;b.s=Math.max(b.s,s);b.t=t}};
+const flush=()=>{if(!who||document.hidden)return;const d=take();if(!d)return;if(!live){(window.__use??=[]).push(d);return}post(d).then(r=>{if(!r.ok&&!r.bad)back(d)},()=>back(d))};
+setInterval(flush,20000);
+addEventListener('visibilitychange',()=>{if(!document.hidden||!who)return;const d=take();if(!d)return;if(!live)(window.__use??=[]).push(d);else if(!navigator.sendBeacon(API,JSON.stringify(d)))back(d)});
+const begin=(m,c)=>{who={m,c};trk()};
+let old=null;try{old=live&&JSON.parse(localStorage.getItem(KEY)||'null');if(!old?.m||!old.c)old=null;if(!old)mail.value=live&&localStorage.getItem('playerDemoMail')||''}catch{old=null}
 // Esc를 거듭 누르면 브라우저가 창을 강제로 닫으므로, 메일을 넣기 전에 닫히면 다시 연다
 let pass=false;g.oncancel=e=>e.preventDefault();g.addEventListener('keydown',e=>{if(e.key=='Escape')e.preventDefault()});g.addEventListener('close',()=>{if(!pass)g.showModal()});
-if(old)send(old,true).catch(()=>{});else{
-if(!live)g.firstElementChild.insertAdjacentHTML('beforeend','<p id="gpre">미리보기라서 적은 메일은 저장되지 않습니다.</p>');
+if(old){begin(old.m,old.c);send(old.m,true,old.c).catch(()=>{})}else{
+if(!live)g.firstElementChild.insertAdjacentHTML('beforeend','<p id="gpre">미리보기라서 적은 내용은 저장되지 않습니다.</p>');
 g.showModal()}
 g.firstElementChild.onsubmit=e=>e.preventDefault();
-mail.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();btn.click()}};
-btn.onclick=async()=>{const m=mail.value.trim();
+co.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();mail.focus()}};mail.onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){e.preventDefault();btn.click()}};
+btn.onclick=async()=>{const m=mail.value.trim(),c=co.value.trim();
+if(c.length<2){err.textContent='고객사명을 적어 주세요.';co.focus();return}
 const bad=()=>{err.textContent='메일 주소를 다시 확인해 주세요.';mail.focus()};
 if(!/^[a-z0-9][a-z0-9._%+-]*@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,}$/i.test(m))return bad();
 if(!agree.checked){err.textContent='개인정보 수집과 이용에 동의해 주세요.';agree.focus();return}
 err.textContent='';btn.disabled=true;btn.textContent='여는 중';
-let x;try{x=await send(m,false)}catch{x={ok:false}}
+let x;try{x=await send(m,false,c)}catch{x={ok:false}}
 btn.disabled=false;btn.textContent='체험 시작하기';
 if(x.bad)return bad();
 // 기록이 두 번 연속 실패하면 고객이 막히지 않도록 그냥 연다.
 if(!x.ok&&++fails<2){err.textContent='연결이 고르지 않습니다. 한 번 더 눌러 주세요.';return}
-if(x.ok&&live)try{localStorage.setItem(KEY,m)}catch{}
-pass=true;g.close()};
+if(x.ok&&live)try{localStorage.setItem(KEY,JSON.stringify({m,c}));localStorage.removeItem('playerDemoMail')}catch{}
+pass=true;g.close();begin(m,c)};
 }
 </script></body></html>
